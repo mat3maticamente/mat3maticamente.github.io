@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matemáticamente · Las mates que nadie te explicó en clase</title>
+<meta name="description" content="matemáticamente: vídeos cortos y largos de matemáticas con historias reales, trucos y curiosidades. Las mates que nadie te explicó en clase.">
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --ink:#f2fbff; --acc:#5fe3ff; --gold:#ffd24a; --dim:#4a6079;
+    --font:"Segoe UI Black","Segoe UI",Arial,sans-serif;
+    --body:"Segoe UI",Arial,sans-serif;
+    --glow:drop-shadow(0 0 5px rgba(170,240,255,.8)) drop-shadow(0 0 14px rgba(40,170,255,.4));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#01040a;scrollbar-color:#2a6f96 #04101f;scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);overflow-x:hidden;
+    background:radial-gradient(ellipse 1500px 900px at 50% 20%, #12395a 0%, #0a2340 34%, #04101f 64%, #01040a 100%) fixed #01040a}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+    background-image:linear-gradient(rgba(95,227,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(95,227,255,.35) 1px,transparent 1px);
+    background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%)}
+
+  /* ---- hero */
+  .hero{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;text-align:center}
+  #fx{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+  .hero .txt{position:relative;z-index:2;pointer-events:none;padding:0 20px}
+  .hero h1{font-size:clamp(40px,8vw,92px);line-height:1}
+  .hero p{font-family:var(--body);font-weight:700;font-size:clamp(18px,2.8vw,28px);color:#cfe6f5;margin-top:12px}
+  .hero p b{color:var(--gold);text-shadow:0 0 10px rgba(255,210,74,.6)}
+  .scroll{position:relative;z-index:2;margin-top:26px;display:inline-block;color:var(--acc);text-decoration:none;font-size:15px;font-family:var(--body);font-weight:700;letter-spacing:.08em;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+  .morph{position:absolute;top:96px;left:0;right:0;z-index:2;font-family:var(--body);font-weight:700;font-size:15px;color:#86a7c0;letter-spacing:.06em;pointer-events:none}
+  .morph b{color:var(--acc)}
+
+  /* ---- secciones */
+  section{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:80px 22px}
+  h2{font-size:clamp(30px,5vw,48px);text-align:center;filter:var(--glow)}
+  h2 b{color:var(--gold)}
+  .lead{font-family:var(--body);font-weight:600;font-size:clamp(17px,2.3vw,21px);line-height:1.6;color:#cfe6f5;max-width:720px;margin:18px auto 0;text-align:center}
+  .lead b{color:var(--acc)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:44px}
+  .card{background:rgba(11,35,64,.6);border:2px solid rgba(95,227,255,.4);border-radius:26px;padding:26px 24px;text-align:left;
+    box-shadow:0 0 24px rgba(95,227,255,.12);transition:transform .25s, border-color .25s, box-shadow .25s;opacity:0;transform:translateY(24px)}
+  .card.in{opacity:1;transform:none}
+  .card:hover{border-color:var(--acc);box-shadow:0 0 30px rgba(95,227,255,.35);transform:translateY(-4px)}
+  .card .ic{font-size:40px;color:var(--gold);filter:drop-shadow(0 0 10px rgba(255,210,74,.6));line-height:1}
+  .card h3{font-size:24px;margin:14px 0 8px}
+  .card p{font-family:var(--body);font-weight:600;color:#b9d6ea;line-height:1.55;font-size:16px}
+  .card a{display:inline-block;margin-top:14px;color:var(--acc);font-family:var(--body);font-weight:700;text-decoration:none}
+  .card a:hover{text-decoration:underline}
+  .ideas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+  .ideas span{font-family:var(--body);font-weight:700;font-size:16px;padding:10px 18px;border-radius:999px;color:var(--ink);background:rgba(95,227,255,.08);border:2px solid rgba(95,227,255,.4)}
+  .ideas span b{color:var(--gold)}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:12px;font-size:20px;padding:14px 26px;border-radius:999px;text-decoration:none;color:#04101f;background:var(--gold);box-shadow:0 0 22px rgba(255,210,74,.55);transition:transform .15s, box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(255,210,74,.85)}
+  .btn.alt{background:rgba(11,35,64,.8);color:var(--ink);border:2px solid var(--acc);box-shadow:0 0 18px rgba(95,227,255,.35)}
+  .btn svg{width:28px;height:20px}
+  footer{position:relative;z-index:1;text-align:center;padding:30px 20px 46px;font-family:var(--body);font-weight:600;color:#6f8ea6;font-size:14px}
+
+  .wm{font-family:var(--font);font-weight:900;color:#f4fbff;letter-spacing:-.01em;text-shadow:0 0 6px rgba(170,240,255,.85),0 0 16px rgba(40,170,255,.5)}
+  .wm b{font-weight:900;color:var(--gold);text-shadow:0 0 6px rgba(255,210,74,.8),0 0 16px rgba(255,180,40,.45)}
+
+  /* ---- marca + panel lateral (igual que en el buscador) */
+  button{font-family:var(--font);cursor:pointer;border:none}
+  .brand{position:fixed;top:16px;left:18px;z-index:20;display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;
+    background:rgba(4,16,31,.7);border:2px solid rgba(95,227,255,.45);border-radius:999px;color:var(--ink);font-size:19px;
+    backdrop-filter:blur(6px);box-shadow:0 0 16px rgba(95,227,255,.2)}
+  .brand:hover{border-color:var(--acc);box-shadow:0 0 22px rgba(95,227,255,.45)}
+  .brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 10px rgba(95,227,255,.6)}
+  .brand .burger{display:inline-flex;flex-direction:column;gap:4px;margin-left:4px}
+  .brand .burger i{display:block;width:16px;height:2px;border-radius:2px;background:var(--acc)}
+  .shade{position:fixed;inset:0;z-index:30;background:rgba(1,4,10,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+  .panel{position:fixed;top:0;left:0;bottom:0;z-index:31;width:min(320px,86vw);padding:22px 18px;display:flex;flex-direction:column;gap:10px;
+    background:linear-gradient(180deg,#0a2340,#04101f);border-right:2px solid rgba(95,227,255,.5);box-shadow:0 0 40px rgba(40,170,255,.35);
+    transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);text-align:left}
+  body.menu .panel{transform:none} body.menu .shade{opacity:1;pointer-events:auto}
+  .panel .head{display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:12px}
+  .panel .head img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 12px rgba(95,227,255,.6)}
+  .panel .x{margin-left:auto;font-size:26px;line-height:1;color:var(--acc);background:none;padding:4px 8px}
+  .tab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font-size:18px;color:var(--ink);text-decoration:none;
+    border:2px solid transparent;background:rgba(95,227,255,.05)}
+  .tab .ic{width:30px;text-align:center;font-size:22px;color:var(--acc)}
+  .tab.on{border-color:var(--gold);background:rgba(255,210,74,.1)} .tab.on .ic{color:var(--gold)}
+  a.tab:hover{border-color:rgba(95,227,255,.6)}
+  .tab.soon{color:var(--dim);cursor:default} .tab.soon .ic{color:var(--dim)}
+  .tab.soon small{margin-left:auto;font-size:12px;color:#86a7c0;border:1px solid var(--dim);border-radius:99px;padding:2px 8px;font-family:var(--body);font-weight:700}
+  .panel .sep{height:2px;background:rgba(95,227,255,.15);margin:8px 0}
+  .tab .yt{width:28px;height:20px;vertical-align:middle}
+  @media (max-width:520px){ .brand span.t{display:none} .morph{top:84px} }
+</style>
+</head>
+<body>
+<button class="brand" id="brand" type="button" aria-label="Abrir menú"><img src="logo.png" alt=""><span class="t"><span class="wm">mate<b>m</b>ática<b>m</b>ente</span></span><span class="burger"><i></i><i></i><i></i></span></button>
+<div class="shade" id="shade"></div>
+<nav class="panel" id="panel" aria-label="Menú">
+  <div class="head"><img src="logo.png" alt=""><span class="wm">mate<b>m</b>ática<b>m</b>ente</span><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+  <a class="tab on" href="/"><span class="ic">⌂</span>Inicio</a>
+  <a class="tab" href="/pi/"><span class="ic">π</span>Busca tu número en π</a>
+  <div class="tab soon"><span class="ic">✦</span>Próximamente<small>PRONTO</small></div>
+  <div class="tab soon"><span class="ic">✦</span>Próximamente<small>PRONTO</small></div>
+  <div class="sep"></div>
+  <a class="tab" href="https://www.youtube.com/@mat3maticamente" target="_blank" rel="noopener"><span class="ic"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span>@mat3maticamente</a>
+  <a class="tab" href="https://www.instagram.com/mat3maticament3/" target="_blank" rel="noopener"><span class="ic"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg></span>@mat3maticament3</a>
+</nav>
+
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="morph" id="morph">mueve el ratón entre los números</div>
+  <div class="txt">
+    <h1 class="wm">mate<b>m</b>ática<b>m</b>ente</h1>
+    <p>Las mates que <b>nadie te explicó</b> en clase</p>
+  </div>
+  <a class="scroll" href="#que">DESCUBRE MÁS ↓</a>
+</header>
+
+<section id="que">
+  <h2>¿Qué es <b>matemáticamente</b>?</h2>
+  <p class="lead">Un canal de matemáticas para gente que <b>no</b> se considera de matemáticas. Contamos historias reales, paradojas que parecen trampas y trucos que puedes usar mañana, con dibujos que se mueven y sin fórmulas que asusten. Si alguna vez pensaste "¿y esto para qué sirve?", aquí está la respuesta.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="ic">⚡</div>
+      <h3>Shorts de un minuto</h3>
+      <p>Una pregunta, un misterio y la respuesta al final. Monty Hall, la regla del 72, por qué no se puede dividir entre cero…</p>
+    </div>
+    <div class="card">
+      <div class="ic">▶</div>
+      <h3>Vídeos largos</h3>
+      <p>Para ir más a fondo sin aburrirse: cómo multiplicar cualquier número de cabeza o pi explicado en pi minutos.</p>
+    </div>
+    <div class="card">
+      <div class="ic">π</div>
+      <h3>Herramientas para jugar</h3>
+      <p>Páginas para tocar las mates con las manos. La primera: busca tu fecha de nacimiento dentro de los 10 millones de cifras de pi.</p>
+      <a href="/pi/">Probar el buscador →</a>
+    </div>
+  </div>
+
+  <div class="ideas">
+    <span>Historias <b>reales</b></span>
+    <span>Paradojas</span>
+    <span>Cálculo <b>mental</b></span>
+    <span>Mates y <b>dinero</b></span>
+    <span>Números con historia</span>
+  </div>
+</section>
+
+<section>
+  <h2>Síguenos</h2>
+  <p class="lead">Vídeos nuevos cada semana. Si te gusta descubrir por qué las cosas funcionan, te va a gustar.</p>
+  <div class="cta">
+    <a class="btn" href="https://www.youtube.com/@mat3maticamente" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</a>
+    <a class="btn alt" href="https://www.instagram.com/mat3maticament3/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><defs><radialGradient id="igg2" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg2)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>Instagram</a>
+  </div>
+</section>
+
+<footer>© matemáticamente · @mat3maticamente</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+// ---- menú lateral
+const toggle = on => document.body.classList.toggle("menu", on);
+$("#brand").onclick = () => toggle(true);
+$("#close").onclick = $("#shade").onclick = () => toggle(false);
+addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+
+// ---- tarjetas que aparecen al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
+document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i * 0.12) + "s"; io.observe(c); });
+
+// ---- animación: cifras que se juntan formando símbolos matemáticos
+const cv = $("#fx"), cx = cv.getContext("2d");
+const SHAPES = [
+  { t: "m³", name: "el logo del canal" },
+  { t: "π",  name: "pi = 3,14159…" },
+  { t: "∞",  name: "el infinito" },
+  { t: "√2", name: "raíz de 2 = 1,41421…" },
+  { t: "e",  name: "e = 2,71828…" },
+  { t: "%",  name: "porcentajes" },
+];
+const DIG = "31415926535897932384626433832795028841971693993751";
+let W, H, DPR, P = [], shape = 0, mouse = { x: -9999, y: -9999 }, lastSwitch = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function targets(text) {
+  const off = document.createElement("canvas"), oc = off.getContext("2d");
+  const box = Math.min(W * 0.8, H * 0.62), fs = box * (text.length > 1 ? 0.78 : 1.05);
+  off.width = W; off.height = H;
+  oc.fillStyle = "#fff"; oc.textAlign = "center"; oc.textBaseline = "middle";
+  oc.font = `900 ${fs}px "Segoe UI Black","Segoe UI",Arial,sans-serif`;
+  oc.fillText(text, W / 2, H * 0.38);
+  const data = oc.getImageData(0, 0, W, H).data, pts = [];
+  const step = Math.max(7, Math.round(Math.sqrt((W * H) / 9000)));
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (data[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+  for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  return pts;
+}
+function setShape(k) {
+  shape = k; const pts = targets(SHAPES[k].t);
+  while (P.length < pts.length) P.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, d: DIG[P.length % DIG.length], free: false });
+  P.forEach((p, i) => {
+    if (i < pts.length) { p.tx = pts[i][0]; p.ty = pts[i][1]; p.free = false; }
+    else { p.free = true; p.tx = Math.random() * W; p.ty = Math.random() * H; }
+    p.d = DIG[(i + k * 7) % DIG.length];
+  });
+  $("#morph").innerHTML = `<b>${SHAPES[k].t}</b> · ${SHAPES[k].name}`;
+  lastSwitch = performance.now();
+}
+function resize() {
+  DPR = Math.min(2, devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  setShape(shape);
+}
+addEventListener("resize", resize);
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+cv.addEventListener("click", () => setShape((shape + 1) % SHAPES.length));
+resize();
+
+let settled = 0;
+function step() {
+  const R = Math.min(130, W * 0.12); let moving = 0, n = 0;
+  for (const p of P) {
+    let ax = (p.tx - p.x) * (p.free ? 0.004 : 0.045), ay = (p.ty - p.y) * (p.free ? 0.004 : 0.045);
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 7; ax += dx / d * f; ay += dy / d * f; }
+    p.vx = (p.vx + ax) * 0.82; p.vy = (p.vy + ay) * 0.82;
+    p.x += p.vx; p.y += p.vy;
+    if (p.free) { if (Math.abs(p.tx - p.x) < 4 && Math.abs(p.ty - p.y) < 4) { p.tx = Math.random() * W; p.ty = Math.random() * H; } }
+    else { n++; if (Math.abs(p.tx - p.x) > 3 || Math.abs(p.ty - p.y) > 3) moving++; }
+  }
+  // cambia de símbolo cuando lleva ~2,5 s formado (150 pasos), sin depender de la velocidad del ordenador
+  settled = moving < n * 0.08 ? settled + 1 : 0;
+  if (!reduce && settled > 150) { settled = 0; setShape((shape + 1) % SHAPES.length); }
+}
+window.__fx = { step: k => { for (let i = 0; i < k; i++) step(); } };
+let last = performance.now(), acc = 0;
+function frame(t) {
+  acc += Math.min(250, t - last); last = t;
+  while (acc >= 16.7) { step(); acc -= 16.7; }
+  cx.clearRect(0, 0, W, H);
+  const fsz = Math.max(10, Math.min(16, W / 90));
+  cx.font = `700 ${fsz}px Consolas, monospace`; cx.textAlign = "center"; cx.textBaseline = "middle";
+  for (const p of P) {
+    if (p.free) {
+      cx.fillStyle = "rgba(95,227,255,.18)";
+    } else {
+      const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
+      cx.fillStyle = sp > .35 ? `rgba(255,210,74,${.6 + sp * .4})` : "rgba(205,245,255,.95)";
+    }
+    cx.fillText(p.d, p.x, p.y);
+  }
+  requestAnimationFrame(frame);
+}
+cx.shadowColor = "rgba(95,227,255,.8)";
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
