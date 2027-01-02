@@ -5,27 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>matemáticamente · Las mates que nadie te explicó en clase</title>
 <meta name="description" content="matemáticamente: vídeos cortos y largos de matemáticas con historias reales, trucos y curiosidades. Las mates que nadie te explicó en clase.">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@700&family=Noto+Sans:wght@600;700;900&display=swap">
 <style>
   :root{
     --ink:#f2fbff; --acc:#5fe3ff; --gold:#ffd24a; --dim:#4a6079;
-    --font:"Segoe UI Black","Segoe UI",Arial,sans-serif;
-    --body:"Segoe UI",Arial,sans-serif;
+    --font:"Segoe UI Black","Noto Sans",Arial,sans-serif;
+    --body:"Segoe UI","Noto Sans",Arial,sans-serif;
     --glow:drop-shadow(0 0 5px rgba(170,240,255,.8)) drop-shadow(0 0 14px rgba(40,170,255,.4));
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:#01040a;scrollbar-color:#2a6f96 #04101f;scroll-behavior:smooth}
-  body{font-family:var(--font);color:var(--ink);overflow-x:hidden;
+  body{font-family:var(--font);font-weight:900;color:var(--ink);overflow-x:hidden;
     background:radial-gradient(ellipse 1500px 900px at 50% 20%, #12395a 0%, #0a2340 34%, #04101f 64%, #01040a 100%) fixed #01040a}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
     background-image:linear-gradient(rgba(95,227,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(95,227,255,.35) 1px,transparent 1px);
     background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%)}
 
   /* ---- hero */
-  .hero{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;text-align:center}
-  #fx{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;text-align:center}
+  #fx{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
   .hero .txt{position:relative;z-index:2;pointer-events:none;padding:0 20px}
-  .hero h1{font-size:clamp(40px,8vw,92px);line-height:1}
+  .hero h1{font-size:clamp(40px,8vw,92px);font-size:min(clamp(40px,8vw,92px),calc((100vw - 40px) / 9.8));line-height:1}
   .hero p{font-family:var(--body);font-weight:700;font-size:clamp(18px,2.8vw,28px);color:#cfe6f5;margin-top:12px}
   .hero p b{color:var(--gold);text-shadow:0 0 10px rgba(255,210,74,.6)}
   .scroll{position:relative;z-index:2;margin-top:26px;display:inline-block;color:var(--acc);text-decoration:none;font-size:15px;font-family:var(--body);font-weight:700;letter-spacing:.08em;animation:bob 2s ease-in-out infinite}
@@ -59,6 +65,7 @@
   .btn svg{width:28px;height:20px}
   footer{position:relative;z-index:1;text-align:center;padding:30px 20px 46px;font-family:var(--body);font-weight:600;color:#6f8ea6;font-size:14px}
 
+  h1,h2,h3,button,.btn,.tab{font-weight:900}
   .wm{font-family:var(--font);font-weight:900;color:#f4fbff;letter-spacing:-.01em;text-shadow:0 0 6px rgba(170,240,255,.85),0 0 16px rgba(40,170,255,.5)}
   .wm b{font-weight:900;color:var(--gold);text-shadow:0 0 6px rgba(255,210,74,.8),0 0 16px rgba(255,180,40,.45)}
 
@@ -89,6 +96,8 @@
   .panel .sep{height:2px;background:rgba(95,227,255,.15);margin:8px 0}
   .tab .yt{width:28px;height:20px;vertical-align:middle}
   @media (max-width:520px){ .brand span.t{display:none} .morph{top:84px} }
+  /* móvil: el dedo mueve los números en el dibujo; el texto de abajo sirve para deslizar la página */
+  @media (pointer:coarse){ .hero .txt,.hero .scroll{pointer-events:auto} .hero .txt{padding:14px 20px} }
 </style>
 </head>
 <body>
@@ -107,7 +116,7 @@
 
 <header class="hero">
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="morph" id="morph">mueve el ratón entre los números</div>
+  <div class="morph" id="morph">mueve el ratón o el dedo entre los números</div>
   <div class="txt">
     <h1 class="wm">mate<b>m</b>ática<b>m</b>ente</h1>
     <p>Las mates que <b>nadie te explicó</b> en clase</p>
@@ -189,8 +198,22 @@ function targets(text) {
   const box = Math.min(W * 0.8, H * 0.62), fs = box * (text.length > 1 ? 0.78 : 1.05);
   off.width = W; off.height = H;
   oc.fillStyle = "#fff"; oc.textAlign = "center"; oc.textBaseline = "middle";
-  oc.font = `900 ${fs}px "Segoe UI Black","Segoe UI",Arial,sans-serif`;
-  oc.fillText(text, W / 2, H * 0.38);
+  oc.font = `900 ${fs}px "Segoe UI Black","Noto Sans",Arial,sans-serif`;
+  const cy = H * 0.38;
+  if (text[0] === "√") {
+    // la raíz se dibuja a mano (el signo √ de las fuentes es bajo y no trae la barra; en móvil ni existe):
+    // ganchito, V y barra de arriba que cubre todo el radicando
+    const rest = text.slice(1), m = oc.measureText(rest), w2 = m.width;
+    const cy = H * 0.38 + fs * 0.12;   // la barra añade altura arriba: se baja un poco para no tocar el rótulo
+    const th = fs * 0.1, yb = cy + m.actualBoundingBoxDescent, ytop = cy - m.actualBoundingBoxAscent - fs * 0.1;
+    const h = yb - ytop, rw = fs * 0.5, gap = fs * 0.04, x0 = W / 2 - (rw + gap + w2) / 2;
+    oc.textAlign = "left"; oc.fillText(rest, x0 + rw + gap, cy);
+    oc.strokeStyle = "#fff"; oc.lineWidth = th; oc.lineJoin = "miter"; oc.miterLimit = 10;
+    oc.beginPath();
+    oc.moveTo(x0, yb - h * 0.40); oc.lineTo(x0 + rw * 0.18, yb - h * 0.50); oc.lineTo(x0 + rw * 0.50, yb - th * 0.3);
+    oc.lineTo(x0 + rw * 0.95, ytop + th / 2); oc.lineTo(x0 + rw + gap + w2 + fs * 0.06, ytop + th / 2);
+    oc.stroke();
+  } else oc.fillText(text, W / 2, cy);
   const data = oc.getImageData(0, 0, W, H).data, pts = [];
   const step = Math.max(7, Math.round(Math.sqrt((W * H) / 9000)));
   for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (data[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
@@ -215,14 +238,22 @@ function resize() {
   setShape(shape);
 }
 addEventListener("resize", resize);
-cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+const point = e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
+const away = () => { mouse.x = mouse.y = -9999; };
+cv.addEventListener("pointerdown", point);
+cv.addEventListener("pointermove", point);
+cv.addEventListener("pointerleave", away);
+cv.addEventListener("pointercancel", away);
+cv.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") away(); });
+const touch = matchMedia("(pointer:coarse)").matches;
 cv.addEventListener("click", () => setShape((shape + 1) % SHAPES.length));
 resize();
+// cuando llega la fuente web (móvil) se recalculan los símbolos con ella
+if (document.fonts) document.fonts.ready.then(() => setShape(shape));
 
 let settled = 0;
 function step() {
-  const R = Math.min(130, W * 0.12); let moving = 0, n = 0;
+  const R = touch ? Math.min(130, W * 0.2) : Math.min(130, W * 0.12); let moving = 0, n = 0;
   for (const p of P) {
     let ax = (p.tx - p.x) * (p.free ? 0.004 : 0.045), ay = (p.ty - p.y) * (p.free ? 0.004 : 0.045);
     const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
@@ -243,7 +274,7 @@ function frame(t) {
   while (acc >= 16.7) { step(); acc -= 16.7; }
   cx.clearRect(0, 0, W, H);
   const fsz = Math.max(10, Math.min(16, W / 90));
-  cx.font = `700 ${fsz}px Consolas, monospace`; cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.font = `700 ${fsz}px Consolas, Inconsolata, monospace`; cx.textAlign = "center"; cx.textBaseline = "middle";
   for (const p of P) {
     if (p.free) {
       cx.fillStyle = "rgba(95,227,255,.18)";
