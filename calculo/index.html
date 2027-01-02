@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cálculo mental · 10 multiplicaciones contra el reloj</title>
+<meta name="description" content="Aprende tres trucos de cálculo mental (43 × 47, cuadrados acabados en 5 y números cerca de 100) y ponte a prueba: 10 multiplicaciones contra el reloj.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="matemáticamente">
+<meta property="og:title" content="¿Cuánto tardas en hacer 10 multiplicaciones de cabeza?">
+<meta property="og:description" content="Tres trucos de cálculo mental y un reto contra el reloj. ¿Me ganas?">
+<meta property="og:url" content="https://mat3maticamente.github.io/calculo/">
+<meta property="og:image" content="https://mat3maticamente.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@700&family=Noto+Sans:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="/base.css">
+<style>
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .how{margin:20px auto 0;max-width:640px;text-align:left}
+  .how h3{font-size:20px;color:var(--gold)}
+  .how p{font-family:var(--body);font-weight:600;color:#cfe6f5;font-size:clamp(16px,2.3vw,18px);line-height:1.55;margin-top:8px}
+  .how p b{color:var(--acc)}
+  .how .ex{font-family:var(--mono);font-weight:700;font-size:clamp(18px,3.4vw,24px);color:var(--ink);margin-top:12px;letter-spacing:.02em}
+  .how .ex b{color:var(--gold)}
+  .how .ex span{white-space:nowrap}
+  .game{margin:26px auto 0;max-width:640px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .top{display:flex;justify-content:space-between;width:100%;font-size:18px;color:#b9d6ea;font-variant-numeric:tabular-nums}
+  .top b{color:var(--acc)}
+  .q{font-family:var(--mono);font-weight:700;font-size:clamp(54px,13vw,96px);line-height:1.1;margin:14px 0 10px;filter:var(--glow);white-space:nowrap}
+  .q.ok{color:var(--green)} .q.ko{color:var(--red);animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  input{width:min(320px,100%);font-family:var(--mono);font-weight:700;font-size:clamp(34px,7vw,48px);letter-spacing:.12em;text-align:center;
+    color:var(--ink);background:rgba(11,35,64,.75);border:3px solid var(--acc);border-radius:22px;padding:12px 16px;outline:none;
+    box-shadow:0 0 18px rgba(95,227,255,.45), inset 0 0 18px rgba(95,227,255,.12)}
+  input:focus{border-color:var(--gold);box-shadow:0 0 24px rgba(255,210,74,.55), inset 0 0 18px rgba(255,210,74,.12)}
+  .fix{min-height:28px;margin-top:10px;font-family:var(--body);font-weight:700;color:var(--red);font-size:18px}
+  .big{font-size:clamp(56px,13vw,100px);line-height:1.05;color:var(--gold);filter:drop-shadow(0 0 10px rgba(255,210,74,.7));font-variant-numeric:tabular-nums}
+  .res p{font-family:var(--body);font-weight:600;color:#b9d6ea;font-size:18px;margin-top:8px}
+  .res p b{color:var(--acc)}
+  .rec{font-size:22px;color:var(--green);margin-top:10px}
+  .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .best{font-family:var(--body);font-weight:700;color:#86a7c0;font-size:16px;margin-top:14px}
+  .best b{color:var(--gold)}
+</style>
+</head>
+<body>
+<button class="brand" id="brand" type="button" aria-label="Abrir menú"><img src="/logo.png" alt=""><span class="t"><span class="wm">mate<b>m</b>ática<b>m</b>ente</span></span><span class="burger"><i></i><i></i><i></i></span></button>
+<div class="shade" id="shade"></div>
+<nav class="panel" id="panel" aria-label="Menú">
+  <div class="head"><img src="/logo.png" alt=""><span class="wm">mate<b>m</b>ática<b>m</b>ente</span><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+  <a class="tab" href="/"><span class="ic">⌂</span>Inicio</a>
+  <a class="tab" href="/pi/"><span class="ic">π</span>Busca tu número en π</a>
+  <a class="tab" href="/monty/"><span class="ic">?</span>¿Cambiarías de puerta?</a>
+  <a class="tab on" href="/calculo/"><span class="ic">×</span>Cálculo mental</a>
+  <div class="sep"></div>
+  <a class="tab" href="https://www.youtube.com/@mat3maticamente" target="_blank" rel="noopener"><span class="ic"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span>@mat3maticamente</a>
+  <a class="tab" href="https://www.instagram.com/mat3maticament3/" target="_blank" rel="noopener"><span class="ic"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg></span>@mat3maticament3</a>
+</nav>
+
+<main>
+  <h1>¿Cuánto tardas en hacer <b>10 multiplicaciones</b> de cabeza?</h1>
+  <p class="sub">Elige un truco, mira cómo se hace y ponte a prueba contra el reloj. Tu récord se guarda en este navegador.</p>
+
+  <div class="chips" id="chips"></div>
+  <div class="how box" id="how"></div>
+
+  <div class="game box" id="game"></div>
+</main>
+<footer>matemáticamente · <a href="https://www.youtube.com/@mat3maticamente" target="_blank" rel="noopener">@mat3maticamente</a></footer>
+<div class="toast" id="toast">¡Copiado! Mándaselo a quien quieras retar</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const toggle = on => document.body.classList.toggle("menu", on);
+$("#brand").onclick = () => toggle(true);
+$("#close").onclick = $("#shade").onclick = () => toggle(false);
+addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const secs = ms => (ms / 1000).toFixed(1).replace(".", ",");
+
+// ---- los trucos
+const TRICKS = {
+  t4347: {
+    name: "43 × 47", short: "multiplicaciones como 43 × 47",
+    how: `<h3>Misma decena, unidades que suman 10</h3>
+      <p>Multiplica la decena por <b>la siguiente</b> y pega detrás las unidades multiplicadas (siempre con <b>dos cifras</b>).</p>
+      <div class="ex"><span>43 × 47</span> → <span>4 × 5 = <b>20</b></span> · <span>3 × 7 = <b>21</b></span> → <span><b>2021</b></span></div>
+      <div class="ex"><span>81 × 89</span> → <span>8 × 9 = <b>72</b></span> · <span>1 × 9 = <b>09</b></span> → <span><b>7209</b></span></div>`,
+    gen() { const t = ri(1, 9), u = ri(1, 9); const a = 10 * t + u, b = 10 * t + 10 - u; return [a + " × " + b, a * b]; },
+  },
+  sq5: {
+    name: "65²", short: "cuadrados acabados en 5",
+    how: `<h3>Cuadrados de números acabados en 5</h3>
+      <p>Quita el 5, multiplica lo que queda por <b>el siguiente</b> y pega <b>25</b> detrás.</p>
+      <div class="ex"><span>65²</span> → <span>6 × 7 = <b>42</b></span> → <span><b>4225</b></span></div>
+      <div class="ex"><span>115²</span> → <span>11 × 12 = <b>132</b></span> → <span><b>13225</b></span></div>`,
+    gen() { const n = ri(1, 12), a = 10 * n + 5; return [a + "²", a * a]; },
+  },
+  near100: {
+    name: "96 × 97", short: "multiplicaciones cerca de 100",
+    how: `<h3>Dos números cerca de 100</h3>
+      <p>Mira cuánto le falta a cada uno para 100. A uno de los números réstale lo que le falta al otro, y pega detrás lo que faltaba multiplicado (con <b>dos cifras</b>).</p>
+      <div class="ex"><span>96 × 97</span> → <span>faltan 4 y 3</span> → <span>96 − 3 = <b>93</b></span> · <span>4 × 3 = <b>12</b></span> → <span><b>9312</b></span></div>
+      <div class="ex"><span>98 × 99</span> → <span>faltan 2 y 1</span> → <span>98 − 1 = <b>97</b></span> · <span>2 × 1 = <b>02</b></span> → <span><b>9702</b></span></div>`,
+    gen() { const a = ri(91, 99), b = ri(91, 99); return [a + " × " + b, a * b]; },
+  },
+  mix: {
+    name: "Mezcla", short: "multiplicaciones con los tres trucos",
+    how: `<h3>Los tres trucos mezclados</h3>
+      <p>Cada pregunta puede ser de cualquiera de los tres trucos: <b>43 × 47</b>, <b>cuadrados acabados en 5</b> o <b>cerca de 100</b>. Tienes que reconocer cuál usar.</p>`,
+    gen() { const k = ["t4347", "sq5", "near100"][ri(0, 2)]; return TRICKS[k].gen(); },
+  },
+};
+const N = 10, PEN = 5000;   // 10 preguntas; cada fallo suma 5 s
+let cur = "t4347";
+for (const [k, t] of Object.entries(TRICKS)) {
+  const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = t.name; b.dataset.k = k;
+  b.onclick = () => { cur = k; pickTrick(); }; $("#chips").append(b);
+}
+const bestOf = k => { try { return +localStorage.getItem("calc-best-" + k) || 0; } catch (e) { return 0; } };
+const setBest = (k, v) => { try { localStorage.setItem("calc-best-" + k, v); } catch (e) {} };
+
+function pickTrick() {
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === cur));
+  $("#how").innerHTML = TRICKS[cur].how;
+  intro();
+}
+function intro() {
+  stopTimer();
+  const b = bestOf(cur);
+  $("#game").innerHTML = `
+    <div class="q" style="font-size:clamp(40px,9vw,64px)">${TRICKS[cur].name}</div>
+    <p class="sub" style="margin-top:0">10 preguntas. Cada fallo suma <b>5 segundos</b>.</p>
+    <div class="acts"><button class="gold" id="start" type="button">▶ Empezar</button></div>
+    <div class="best">${b ? `Tu récord: <b>${secs(b)} s</b>` : "Aún no tienes récord"}</div>`;
+  $("#start").onclick = play;
+}
+
+// ---- partida
+let G, tick = 0;
+function stopTimer() { cancelAnimationFrame(tick); }
+function play() {
+  G = { i: 0, fails: 0, t0: performance.now(), q: null, lock: false };
+  $("#game").innerHTML = `
+    <div class="top"><span>Pregunta <b id="num">1</b> / ${N}</span><span>⏱ <b id="clock">0,0</b> s</span></div>
+    <div class="q" id="q"></div>
+    <input id="ans" inputmode="numeric" autocomplete="off" aria-label="Tu respuesta" maxlength="6">
+    <div class="fix" id="fix"></div>`;
+  const inp = $("#ans");
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "");
+    if (inp.value.length >= String(G.q[1]).length) check();
+  });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && inp.value) check(); });
+  next(); inp.focus();
+  (function clock() { $("#clock") && ($("#clock").textContent = secs(performance.now() - G.t0 + G.fails * PEN)); tick = requestAnimationFrame(clock); })();
+}
+function next() {
+  let q; do q = TRICKS[cur].gen(); while (G.q && q[0] === G.q[0]);
+  G.q = q; G.lock = false;
+  $("#num").textContent = G.i + 1; $("#q").className = "q"; $("#q").textContent = q[0]; $("#fix").textContent = "";
+  $("#ans").value = "";
+}
+function check() {
+  if (G.lock) return; G.lock = true;
+  const ok = +$("#ans").value === G.q[1];
+  $("#q").className = "q " + (ok ? "ok" : "ko");
+  if (!ok) { G.fails++; $("#fix").textContent = `Era ${G.q[1]} · +5 s`; }
+  setTimeout(() => { G.i++; G.i >= N ? end() : next(); }, ok ? 280 : 1300);
+}
+function end() {
+  stopTimer();
+  const raw = performance.now() - G.t0, total = raw + G.fails * PEN, good = N - G.fails;
+  const old = bestOf(cur), rec = !old || total < old;
+  if (rec) setBest(cur, Math.round(total));
+  $("#game").innerHTML = `
+    <div class="res">
+      <div class="lbl" style="font-size:22px;color:#b9d6ea">Tu tiempo</div>
+      <div class="big">${secs(total)} s</div>
+      <p><b>${good} de ${N}</b> bien${G.fails ? ` · ${G.fails} ${G.fails === 1 ? "fallo" : "fallos"} (+${G.fails * 5} s)` : " · ¡perfecto!"}</p>
+      ${rec ? `<div class="rec">${old ? "¡Nuevo récord!" : "¡Primer récord!"}</div>` : `<div class="best">Tu récord: <b>${secs(old)} s</b></div>`}
+      <div class="acts"><button class="gold" id="again" type="button">Otra vez</button><button class="line" id="share" type="button">📋 Retar a alguien</button></div>
+    </div>`;
+  $("#again").onclick = play;
+  $("#share").onclick = () => copy(`He hecho 10 ${TRICKS[cur].short} de cabeza en ${secs(total)} s. ¿Me ganas? https://mat3maticamente.github.io/calculo/`);
+}
+function copy(txt) {
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {
+    const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+  }).finally(() => { $("#toast").classList.add("on"); setTimeout(() => $("#toast").classList.remove("on"), 2200); });
+}
+pickTrick();
+</script>
+</body>
+</html>
